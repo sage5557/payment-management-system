@@ -1,0 +1,14 @@
+{
+  "name": "MemberHub — Membership & Dues Portal",
+  "short_name": "MemberHub",
+  "description": "A premium membership and dues management portal for modern organizations in Ghana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B0F0C",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

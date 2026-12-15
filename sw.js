@@ -1,5 +1,5 @@
-const CACHE = 'memberhub-v13';
-const CORE = ['./', './index.html', './assets/app.v6.js', './assets/app.v4.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'memberhub-v14';
+const CORE = ['./', './index.html', './assets/app.v7.js', './assets/app.v4.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -1,5 +1,5 @@
-const CACHE = 'memberhub-v22';
-const CORE = ['./', './index.html', './assets/app.v15.js', './assets/app.v4.css','./assets/theme.v6.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'memberhub-v23';
+const CORE = ['./', './index.html', './assets/app.v16.js', './assets/app.v4.css', './assets/theme.v7.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -16,6 +16,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // NEVER cache live backend/database/auth API responses (/v1/*)
+  if (url.pathname === '/v1' || url.pathname.startsWith('/v1/')) return;
 
   event.respondWith(
     fetch(request)

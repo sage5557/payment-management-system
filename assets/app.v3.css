@@ -100,7 +100,10 @@ a[href^="mailto:"], a[href^="tel:"], a[href^="http://"], a[href^="https://"],
      control buttons from being squeezed. */
   header { padding-left: max(1rem, env(safe-area-inset-left)) !important;
            padding-right: max(1rem, env(safe-area-inset-right)) !important; }
-  header .truncate { overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }
+  header .truncate { overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important; }
+  header { gap: 0.5rem !important; min-height: 64px; }
+  header [aria-label="Go to dashboard"] > span { gap: 0.5rem !important; min-width: 0; max-width: 100%; }
+  header [aria-label="Go to dashboard"] > span > span:first-child { width: 2.25rem !important; height: 2.25rem !important; }
   header a, header button:not([aria-label="Go to dashboard"]) { flex-shrink: 0; }
   header [aria-label="Go to dashboard"] { min-width: 0; flex: 1 1 0%; overflow: hidden; }
   /* Comfortable touch targets on phones. */
@@ -176,10 +179,12 @@ a[href^="mailto:"], a[href^="tel:"], a[href^="http://"], a[href^="https://"],
   main .truncate { overflow: visible !important; text-overflow: clip !important; white-space: normal !important; }
 }
 
-html, body { width: 100%; max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
 body { touch-action: pan-y; }
 .overflow-x-auto, [role="region"][aria-label="Data table"] { touch-action: pan-x pan-y; max-width: 100%; }
-#root, .min-h-screen, main, section { width: 100%; max-width: 100%; overflow-x: clip; }
+#root, .min-h-screen, main, section { width: 100%; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+@media (max-width: 359px) { header [aria-label="Go to dashboard"] span.uppercase { display: none !important; } }
 header { max-width: 100%; overflow: visible; }
 .grid > *, .flex > * { min-width: 0; }
 [role="dialog"] > div.relative.z-10 { max-height: 90dvh; overflow-y: auto; }

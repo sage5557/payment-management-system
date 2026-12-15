@@ -233,3 +233,21 @@ header { max-width: 100%; overflow: visible; }
   header a[href="/app"], header a[href="#/app"],
   header a[href="/admin"], header a[href="#/admin"] { display: none !important; }
 }
+/* QA-26: visible keyboard focus ring for custom checkbox labels */
+label:has(input[type="checkbox"]:focus-visible) {
+  outline: 2px solid #16A36A;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+/* QA-21: comfortable mobile touch targets & table horizontal scroll hint */
+@media (max-width: 767px) {
+  footer a, main a[href="#/"] { min-height: 44px; display: inline-flex; align-items: center; }
+  .overflow-x-auto::before {
+    content: "← Swipe table horizontally →";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 0 0.25rem 0.4rem;
+  }
+}

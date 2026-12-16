@@ -1070,3 +1070,13 @@ header.mh-topbar {
 header.mh-topbar + #main-content {
   padding-top: calc(76px + 1.5rem) !important;
 }
+
+/* Keep window as the single vertical scroll container while locking horizontal overflow */
+body {
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+html {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}

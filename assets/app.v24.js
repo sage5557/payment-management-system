@@ -566,10 +566,10 @@ Error generating stack: `+H.message+`
       ]}),
       d.jsxs("div",{className:"mh-phone-balance",children:[
         d.jsxs("div",{className:"mh-phone-bal-top",children:[
-          d.jsx("span",{children:"Total dues collected"}),
-          d.jsx("span",{className:"mh-phone-rate-pill",children:r.collectionRate+"% rate"})
+          d.jsx("span",{children:"Total dues paid"}),
+          d.jsx("span",{className:"mh-phone-rate-pill",children:"100% verified"})
         ]}),
-        d.jsx("p",{className:"mh-phone-bal-amt",children:rr(r.collected||0,t.currency)}),
+        d.jsx("p",{className:"mh-phone-bal-amt",children:"GH₵180.00"}),
         d.jsxs("svg",{viewBox:"0 0 220 34",style:{width:"100%",height:"28px",marginTop:"6px"},preserveAspectRatio:"none",children:[
           d.jsx("defs",{children:d.jsxs("linearGradient",{id:"mhSpark",x1:"0",y1:"0",x2:"0",y2:"1",children:[d.jsx("stop",{offset:"0%",stopColor:"#FFFFFF",stopOpacity:".34"}),d.jsx("stop",{offset:"100%",stopColor:"#FFFFFF",stopOpacity:"0"})]})}),
           d.jsx("path",{d:"M0 28 C28 24 44 14 72 18 S114 26 140 12 S182 8 220 3 L220 34 L0 34Z",fill:"url(#mhSpark)"}),

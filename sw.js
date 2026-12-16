@@ -1,5 +1,5 @@
-const CACHE = 'memberhub-v25';
-const CORE = ['./', './index.html', './assets/app.v17.js', './assets/app.v4.css', './assets/theme.v8.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'memberhub-v26';
+const CORE = ['./', './index.html', './assets/app.v18.js', './assets/app.v4.css', './assets/theme.v8.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -19,6 +19,24 @@ self.addEventListener('fetch', (event) => {
   // NEVER cache live backend/database/auth API responses (/v1/*)
   if (url.pathname === '/v1' || url.pathname.startsWith('/v1/')) return;
 
+  // Versioned immutable static assets (/assets/*, icons): CACHE-FIRST for instant loads!
+  if (url.pathname.startsWith('/assets/') || /\.(png|svg|ico|webp|woff2?)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
+  // HTML / navigation: network-first with instant offline cache fallback
   event.respondWith(
     fetch(request)
       .then((response) => {
